@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal de Acceso Barbero - BarberHub Pro</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <meta name="description" content="Acceso seguro para barberos profesionales. Gestiona tus citas, clientes y servicios con herramientas profesionales diseñadas para el éxito de tu negocio." />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fbarberhub5912back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation Header -->
+    <nav class="bg-surface shadow-subtle sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="homepage.html" class="flex items-center">
+                        <svg class="h-10 w-10 text-secondary" viewBox="0 0 40 40" fill="currentColor">
+                            <path d="M20 2C11.163 2 4 9.163 4 18s7.163 16 16 16 16-7.163 16-16S28.837 2 20 2zm0 28c-6.627 0-12-5.373-12-12S13.373 6 20 6s12 5.373 12 12-5.373 12-12 12z"/>
+                            <path d="M15 12h10v2H15zm0 4h10v2H15zm0 4h6v2h-6z"/>
+                            <circle cx="28" cy="12" r="2" fill="#B8860B"/>
+                        </svg>
+                        <span class="ml-3 text-xl font-bold text-primary font-accent">BarberHub Pros
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="homepage.html" class="text-text-secondary hover:text-primary transition-quick">Inicio</a>
+                    <a href="client_services_dashboard.html" class="text-text-secondary hover:text-primary transition-quick">Servicios</a>
+                    <div class="flex items-center space-x-4">
+                        <a href="client_registration.html" class="text-secondary hover:text-secondary-800 font-semibold transition-quick">Cliente</a>
+                        <span class="text-accent font-semibold">Barbero</span>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-primary hover:text-secondary transition-quick">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface border-t border-gray-200">
+            <div class="px-4 py-4 space-y-4">
+                <a href="homepage.html" class="block text-text-secondary hover:text-primary transition-quick">Inicio</a>
+                <a href="client_services_dashboard.html" class="block text-text-secondary hover:text-primary transition-quick">Servicios</a>
+                <div class="pt-4 border-t border-gray-200 space-y-3">
+                    <a href="client_registration.html" class="block text-secondary hover:text-secondary-800 font-semibold transition-quick">Acceso Cliente</a>
+                    <span class="block text-accent font-semibold">Portal Barbero</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="min-h-screen bg-gradient-to-br from-primary-50 via-surface to-secondary-50">
+        <div class="flex min-h-screen">
+            <!-- Left Side - Branding & Information -->
+            <div class="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-primary via-primary-800 to-primary-900 text-white relative overflow-hidden">
+                <div class="absolute inset-0 bg-black opacity-20"></div>
+                <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('https://images.pexels.com/photos/1813272/pexels-photo-1813272.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2')" onerror="this.style.backgroundImage='url(https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D)'"></div>
+                
+                <div class="relative z-10 flex flex-col justify-center px-12 py-16">
+                    <div class="mb-8">
+                        <svg class="h-16 w-16 text-accent mb-6" viewBox="0 0 40 40" fill="currentColor">
+                            <path d="M20 2C11.163 2 4 9.163 4 18s7.163 16 16 16 16-7.163 16-16S28.837 2 20 2zm0 28c-6.627 0-12-5.373-12-12S13.373 6 20 6s12 5.373 12 12-5.373 12-12 12z"/>
+                            <path d="M15 12h10v2H15zm0 4h10v2H15zm0 4h6v2h-6z"/>
+                            <circle cx="28" cy="12" r="2" fill="#D4A574"/>
+                        </svg>
+                        <h1 class="text-4xl lg:text-5xl font-bold font-accent mb-4 leading-tight">
+                            Portal Profesional
+                        </h1>
+                        <p class="text-xl text-gray-200 mb-8 leading-relaxed">
+                            Donde la artesanía se encuentra con la conveniencia. 
+                            Gestiona tu negocio con herramientas profesionales diseñadas para barberos.
+                        </p>
+                    </div>
+                    
+                    <!-- Professional Features -->
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-accent/20 p-3 rounded-full">
+                                <svg class="h-6 w-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Gestión de Citas</h3>
+                                <p class="text-gray-300">Calendario inteligente y reservas en tiempo real</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-accent/20 p-3 rounded-full">
+                                <svg class="h-6 w-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Gestión de Clientes</h3>
+                                <p class="text-gray-300">Perfiles detallados y historial de servicios</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-accent/20 p-3 rounded-full">
+                                <svg class="h-6 w-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Análisis de Rendimiento</h3>
+                                <p class="text-gray-300">Estadísticas y métricas de tu negocio</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Trust Indicators -->
+                    <div class="mt-12 pt-8 border-t border-white/20">
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <div class="text-2xl font-bold text-accent">24+</div>
+                                <div class="text-sm text-gray-300">Barberos Activos</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-accent">500+</div>
+                                <div class="text-sm text-gray-300">Clientes Atendidos</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-accent">98%</div>
+                                <div class="text-sm text-gray-300">Satisfacción</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Side - Login Form -->
+            <div class="w-full lg:w-1/2 flex items-center justify-center px-6 py-12">
+                <div class="w-full max-w-md">
+                    <!-- Mobile Logo -->
+                    <div class="lg:hidden text-center mb-8">
+                        <div class="flex items-center justify-center mb-4">
+                            <svg class="h-12 w-12 text-secondary" viewBox="0 0 40 40" fill="currentColor">
+                                <path d="M20 2C11.163 2 4 9.163 4 18s7.163 16 16 16 16-7.163 16-16S28.837 2 20 2zm0 28c-6.627 0-12-5.373-12-12S13.373 6 20 6s12 5.373 12 12-5.373 12-12 12z"/>
+                                <path d="M15 12h10v2H15zm0 4h10v2H15zm0 4h6v2h-6z"/>
+                                <circle cx="28" cy="12" r="2" fill="#B8860B"/>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold text-primary font-accent">Portal Barbero</h2>
+                        <p class="text-text-secondary mt-2">Acceso a herramientas profesionales</p>
+                    </div>
+                    
+                    <!-- Login Form -->
+                    <div class="card p-8">
+                        <div class="hidden lg:block text-center mb-8">
+                            <h2 class="text-3xl font-bold text-primary font-accent mb-2">Bienvenido de Vuelta</h2>
+                            <p class="text-text-secondary">Accede a tu panel de gestión profesional</p>
+                        </div>
+                        
+                        <form id="barber-login-form" class="space-y-6">
+                            <!-- Email Field -->
+                            <div>
+                                <label for="email" class="block text-sm font-semibold text-primary mb-2">
+                                    Correo Electrónico
+                                </label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <svg class="h-5 w-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/>
+                                        </svg>
+                                    </div>
+                                    <input type="email" id="email" name="email" required class="input-field pl-10" placeholder="carlos.mendoza@barberhub.es" value />
+                                </div>
+                            </div>
+                            
+                            <!-- Password Field -->
+                            <div>
+                                <label for="password" class="block text-sm font-semibold text-primary mb-2">
+                                    Contraseña
+                                </label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <svg class="h-5 w-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                        </svg>
+                                    </div>
+                                    <input type="password" id="password" name="password" required class="input-field pl-10 pr-10" placeholder="••••••••" />
+                                    <button type="button" id="toggle-password" class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                        <svg id="eye-closed" class="h-5 w-5 text-text-secondary hover:text-primary transition-quick" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"/>
+                                        </svg>
+                                        <svg id="eye-open" class="hidden h-5 w-5 text-text-secondary hover:text-primary transition-quick" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Remember Me & Forgot Password -->
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-secondary focus:ring-secondary border-gray-300 rounded" />
+                                    <label for="remember-me" class="ml-2 block text-sm text-text-secondary">
+                                        Recordarme
+                                    </label>
+                                </div>
+                                
+                                <div class="text-sm">
+                                    <a href="javascript:void(0)" id="forgot-password-link" class="font-medium text-secondary hover:text-secondary-800 transition-quick">
+                                        ¿Olvidaste tu contraseña?
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <!-- Two-Factor Authentication -->
+                            <div id="2fa-section" class="hidden">
+                                <label for="2fa-code" class="block text-sm font-semibold text-primary mb-2">
+                                    Código de Verificación (2FA)
+                                </label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <svg class="h-5 w-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                        </svg>
+                                    </div>
+                                    <input type="text" id="2fa-code" name="2fa-code" class="input-field pl-10" placeholder="123456" maxlength="6" />
+                                </div>
+                                <p class="mt-2 text-sm text-text-secondary">
+                                    Introduce el código de 6 dígitos de tu aplicación de autenticación
+                                </p>
+                            </div>
+                            
+                            <!-- Login Button -->
+                            <div>
+                                <button type="submit" class="w-full btn-secondary text-lg py-4 flex items-center justify-center space-x-2">
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+                                    </svg>
+                                    <span>Acceder al Panel</span>
+                                </button>
+                            </div>
+                            
+                            <!-- Alternative Login Options -->
+                            <div class="mt-6">
+                                <div class="relative">
+                                    <div class="absolute inset-0 flex items-center">
+                                        <div class="w-full border-t border-gray-300"></div>
+                                    </div>
+                                    <div class="relative flex justify-center text-sm">
+                                        <span class="px-2 bg-surface text-text-secondary">O continúa con</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-6 grid grid-cols-2 gap-3">
+                                    <button type="button" class="w-full inline-flex justify-center py-3 px-4 border border-gray-300 rounded-md shadow-sm bg-surface text-sm font-medium text-text-secondary hover:bg-gray-50 transition-quick">
+                                        <svg class="h-5 w-5" viewBox="0 0 24 24">
+                                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                                        </svg>
+                                        <span class="ml-2">Google</span>
+                                    </button>
+                                    
+                                    <button type="button" class="w-full inline-flex justify-center py-3 px-4 border border-gray-300 rounded-md shadow-sm bg-surface text-sm font-medium text-text-secondary hover:bg-gray-50 transition-quick">
+                                        <svg class="h-5 w-5" fill="#1877F2" viewBox="0 0 24 24">
+                                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                        </svg>
+                                        <span class="ml-2">Facebook</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                        
+                        <!-- Help & Support -->
+                        <div class="mt-8 text-center">
+                            <p class="text-sm text-text-secondary">
+                                ¿Necesitas ayuda? 
+                                <a href="javascript:void(0)" class="font-medium text-secondary hover:text-secondary-800 transition-quick">
+                                    Contacta con soporte
+                                </a>
+                            </p>
+                        </div>
+                        
+                        <!-- Client Access Link -->
+                        <div class="mt-6 text-center border-t border-gray-200 pt-6">
+                            <p class="text-sm text-text-secondary mb-2">¿Eres cliente?</p>
+                            <a href="client_registration.html" class="text-secondary hover:text-secondary-800 font-semibold transition-quick">
+                                Accede como cliente aquí
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Recovery Modal -->
+    <div id="password-recovery-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-surface rounded-lg shadow-lg max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-semibold text-primary">Recuperar Contraseña</h3>
+                <button id="close-recovery-modal" class="text-text-secondary hover:text-primary transition-quick">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="password-recovery-form">
+                <div class="mb-4">
+                    <label for="recovery-email" class="block text-sm font-semibold text-primary mb-2">
+                        Correo Electrónico
+                    </label>
+                    <input type="email" id="recovery-email" name="recovery-email" required class="input-field" placeholder="tu.email@barberhub.es" />
+                </div>
+                
+                <p class="text-sm text-text-secondary mb-6">
+                    Te enviaremos un enlace para restablecer tu contraseña a tu correo electrónico.
+                </p>
+                
+                <div class="flex space-x-3">
+                    <button type="button" id="cancel-recovery" class="flex-1 px-4 py-2 border border-gray-300 rounded-md text-text-secondary hover:bg-gray-50 transition-quick">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 btn-secondary">
+                        Enviar Enlace
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="message-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 text-accent" viewBox="0 0 40 40" fill="currentColor">
+                            <path d="M20 2C11.163 2 4 9.163 4 18s7.163 16 16 16 16-7.163 16-16S28.837 2 20 2zm0 28c-6.627 0-12-5.373-12-12S13.373 6 20 6s12 5.373 12 12-5.373 12-12 12z"/>
+                            <path d="M15 12h10v2H15zm0 4h10v2H15zm0 4h6v2h-6z"/>
+                            <circle cx="28" cy="12" r="2" fill="#D4A574"/>
+                        </svg>
+                        <span class="ml-3 text-xl font-bold font-accent">BarberHub Pro</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">
+                        Plataforma profesional donde la artesanía tradicional se encuentra con la conveniencia moderna.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Enlaces Rápidos</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="homepage.html" class="text-gray-300 hover:text-accent transition-quick">Inicio</a></li>
+                        <li><a href="client_services_dashboard.html" class="text-gray-300 hover:text-accent transition-quick">Servicios</a></li>
+                        <li><a href="client_registration.html" class="text-gray-300 hover:text-accent transition-quick">Registro Cliente</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-accent transition-quick">Soporte</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contacto</h3>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li class="flex items-center">
+                            <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            soporte@barberhubpro.es
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            +34 912 345 678
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-primary-700 mt-8 pt-6 text-center text-sm text-gray-300">
+                <p>&copy; 2025 BarberHub Pro. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Password visibility toggle
+        document.getElementById('toggle-password').addEventListener('click', function() {
+            const passwordField = document.getElementById('password');
+            const eyeClosed = document.getElementById('eye-closed');
+            const eyeOpen = document.getElementById('eye-open');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                eyeClosed.classList.add('hidden');
+                eyeOpen.classList.remove('hidden');
+            } else {
+                passwordField.type = 'password';
+                eyeClosed.classList.remove('hidden');
+                eyeOpen.classList.add('hidden');
+            }
+        });
+
+        // Password recovery modal
+        const forgotPasswordLink = document.getElementById('forgot-password-link');
+        const passwordRecoveryModal = document.getElementById('password-recovery-modal');
+        const closeRecoveryModal = document.getElementById('close-recovery-modal');
+        const cancelRecovery = document.getElementById('cancel-recovery');
+
+        forgotPasswordLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            passwordRecoveryModal.classList.remove('hidden');
+        });
+
+        closeRecoveryModal.addEventListener('click', function() {
+            passwordRecoveryModal.classList.add('hidden');
+        });
+
+        cancelRecovery.addEventListener('click', function() {
+            passwordRecoveryModal.classList.add('hidden');
+        });
+
+        // Close modal when clicking outside
+        passwordRecoveryModal.addEventListener('click', function(e) {
+            if (e.target === passwordRecoveryModal) {
+                passwordRecoveryModal.classList.add('hidden');
+            }
+        });
+
+        // Show message function
+        function showMessage(message, type = 'success') {
+            const messageContainer = document.getElementById('message-container');
+            const messageDiv = document.createElement('div');
+            
+            const bgColor = type === 'success' ? 'bg-success' : 'bg-error';
+            const textColor = 'text-white';
+            
+            messageDiv.className = `${bgColor} ${textColor} px-6 py-3 rounded-md shadow-lg transform transition-all duration-300 ease-out`;
+            messageDiv.textContent = message;
+            
+            messageContainer.appendChild(messageDiv);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                messageDiv.style.opacity = '0';
+                messageDiv.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (messageDiv.parentNode) {
+                        messageDiv.parentNode.removeChild(messageDiv);
+                    }
+                }, 300);
+            }, 5000);
+        }
+
+        // Password recovery form submission
+        document.getElementById('password-recovery-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('recovery-email').value;
+            
+            // Simulate API call
+            setTimeout(() => {
+                showMessage('Enlace de recuperación enviado a ' + email, 'success');
+                passwordRecoveryModal.classList.add('hidden');
+                document.getElementById('password-recovery-form').reset();
+            }, 1000);
+        });
+
+        // Main login form submission
+        document.getElementById('barber-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('remember-me').checked;
+            
+            // Mock authentication - simulate API call
+            const submitButton = e.target.querySelector('button[type="submit"]');
+            const originalText = submitButton.innerHTML;
+            
+            // Show loading state
+            submitButton.innerHTML = `
+                <svg class="animate-spin h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Verificando...
+            `;
+            submitButton.disabled = true;
+            
+            // Simulate authentication delay
+            setTimeout(() => {
+                // Mock successful login
+                if (email && password) {
+                    // Check if 2FA is enabled (mock check)
+                    const needs2FA = email.includes('2fa') || email.includes('secure');
+                    
+                    if (needs2FA && !document.getElementById('2fa-section').classList.contains('hidden')) {
+                        const twoFACode = document.getElementById('2fa-code').value;
+                        if (!twoFACode || twoFACode.length !== 6) {
+                            showMessage('Por favor, introduce el código de verificación de 6 dígitos', 'error');
+                            submitButton.innerHTML = originalText;
+                            submitButton.disabled = false;
+                            return;
+                        }
+                    } else if (needs2FA) {
+                        // Show 2FA section
+                        document.getElementById('2fa-section').classList.remove('hidden');
+                        showMessage('Se requiere verificación de dos factores', 'warning');
+                        submitButton.innerHTML = originalText;
+                        submitButton.disabled = false;
+                        return;
+                    }
+                    
+                    showMessage('¡Bienvenido de vuelta! Redirigiendo al panel...', 'success');
+                    
+                    // Store login state if remember me is checked
+                    if (rememberMe) {
+                        localStorage.setItem('barber_remember', 'true');
+                        localStorage.setItem('barber_email', email);
+                    }
+                    
+                    // Redirect to barber management console
+                    setTimeout(() => {
+                        window.location.href = 'barber_management_console.html';
+                    }, 2000);
+                } else {
+                    showMessage('Por favor, completa todos los campos requeridos', 'error');
+                    submitButton.innerHTML = originalText;
+                    submitButton.disabled = false;
+                }
+            }, 1500);
+        });
+
+        // Check for remembered login on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const rememberedEmail = localStorage.getItem('barber_email');
+            const rememberMe = localStorage.getItem('barber_remember');
+            
+            if (rememberMe === 'true' && rememberedEmail) {
+                document.getElementById('email').value = rememberedEmail;
+                document.getElementById('remember-me').checked = true;
+            }
+        });
+
+        // 2FA code input formatting
+        document.getElementById('2fa-code').addEventListener('input', function(e) {
+            // Only allow numbers
+            e.target.value = e.target.value.replace(/[^0-9]/g, '');
+            
+            // Auto-submit when 6 digits are entered
+            if (e.target.value.length === 6) {
+                // Trigger form validation
+                const form = document.getElementById('barber-login-form');
+                const submitEvent = new Event('submit');
+                form.dispatchEvent(submitEvent);
+            }
+        });
+
+        // Social login handlers
+        document.querySelectorAll('button[type="button"]').forEach(button => {
+            if (button.textContent.includes('Google') || button.textContent.includes('Facebook')) {
+                button.addEventListener('click', function() {
+                    const provider = this.textContent.includes('Google') ? 'Google' : 'Facebook';
+                    showMessage(`Redirigiendo a ${provider}...`, 'success');
+                    
+                    // Simulate OAuth redirect
+                    setTimeout(() => {
+                        showMessage('Autenticación exitosa. Redirigiendo...', 'success');
+                        setTimeout(() => {
+                            window.location.href = 'barber_management_console.html';
+                        }, 1500);
+                    }, 2000);
+                });
+            }
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
